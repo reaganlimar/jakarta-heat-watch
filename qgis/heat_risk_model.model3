@@ -1,0 +1,342 @@
+<!DOCTYPE model>
+<Option type="Map">
+  <Option type="Map" name="children">
+    <Option type="Map" name="gdal:rastercalculator_1">
+      <Option value="true" type="bool" name="active"/>
+      <Option name="alg_config"/>
+      <Option value="gdal:rastercalculator" type="QString" name="alg_id"/>
+      <Option value="Weighted overlay: heat risk score" type="QString" name="component_description"/>
+      <Option value="620" type="double" name="component_pos_x"/>
+      <Option value="220" type="double" name="component_pos_y"/>
+      <Option name="dependencies"/>
+      <Option value="gdal:rastercalculator_1" type="QString" name="id"/>
+      <Option type="Map" name="outputs">
+        <Option type="Map" name="Heat_risk_score">
+          <Option value="gdal:rastercalculator_1" type="QString" name="child_id"/>
+          <Option value="Heat risk score" type="QString" name="component_description"/>
+          <Option value="900" type="double" name="component_pos_x"/>
+          <Option value="300" type="double" name="component_pos_y"/>
+          <Option type="invalid" name="default_value"/>
+          <Option value="false" type="bool" name="mandatory"/>
+          <Option value="Heat_risk_score" type="QString" name="name"/>
+          <Option value="OUTPUT" type="QString" name="output_name"/>
+        </Option>
+      </Option>
+      <Option value="true" type="bool" name="outputs_collapsed"/>
+      <Option value="true" type="bool" name="parameters_collapsed"/>
+      <Option type="Map" name="params">
+        <Option type="List" name="BAND_A">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="1" type="int" name="static_value"/>
+          </Option>
+        </Option>
+        <Option type="List" name="BAND_B">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="1" type="int" name="static_value"/>
+          </Option>
+        </Option>
+        <Option type="List" name="BAND_C">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="1" type="int" name="static_value"/>
+          </Option>
+        </Option>
+        <Option type="List" name="EXTRA">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="" type="QString" name="static_value"/>
+          </Option>
+        </Option>
+        <Option type="List" name="FORMULA">
+          <Option type="Map">
+            <Option value="100 * ( [% @W_LST %] * numpy.clip(((A - [% @LST_MEAN %]) / [% @LST_STD %] + 2) / 4, 0, 1) + [% @W_NDBI %] * numpy.clip((C + 0.35) / 0.55, 0, 1) + [% @W_NDVI %] * (1 - numpy.clip((B - 0.1) / 0.6, 0, 1)) )" type="QString" name="expression_text"/>
+            <Option value="4" type="int" name="source"/>
+          </Option>
+        </Option>
+        <Option type="List" name="INPUT_A">
+          <Option type="Map">
+            <Option value="LST" type="QString" name="parameter_name"/>
+            <Option value="0" type="int" name="source"/>
+          </Option>
+        </Option>
+        <Option type="List" name="INPUT_B">
+          <Option type="Map">
+            <Option value="NDVI" type="QString" name="parameter_name"/>
+            <Option value="0" type="int" name="source"/>
+          </Option>
+        </Option>
+        <Option type="List" name="INPUT_C">
+          <Option type="Map">
+            <Option value="NDBI" type="QString" name="parameter_name"/>
+            <Option value="0" type="int" name="source"/>
+          </Option>
+        </Option>
+        <Option type="List" name="NO_DATA">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="-9999" type="double" name="static_value"/>
+          </Option>
+        </Option>
+        <Option type="List" name="OPTIONS">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="COMPRESS=DEFLATE" type="QString" name="static_value"/>
+          </Option>
+        </Option>
+        <Option type="List" name="RTYPE">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="5" type="int" name="static_value"/>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+    <Option type="Map" name="native:reclassifybytable_1">
+      <Option value="true" type="bool" name="active"/>
+      <Option name="alg_config"/>
+      <Option value="native:reclassifybytable" type="QString" name="alg_id"/>
+      <Option value="Reclassify into 5 heat risk classes" type="QString" name="component_description"/>
+      <Option value="960" type="double" name="component_pos_x"/>
+      <Option value="440" type="double" name="component_pos_y"/>
+      <Option name="dependencies"/>
+      <Option value="native:reclassifybytable_1" type="QString" name="id"/>
+      <Option type="Map" name="outputs">
+        <Option type="Map" name="Heat_risk_class">
+          <Option value="native:reclassifybytable_1" type="QString" name="child_id"/>
+          <Option value="Heat risk class" type="QString" name="component_description"/>
+          <Option value="1240" type="double" name="component_pos_x"/>
+          <Option value="520" type="double" name="component_pos_y"/>
+          <Option type="invalid" name="default_value"/>
+          <Option value="false" type="bool" name="mandatory"/>
+          <Option value="Heat_risk_class" type="QString" name="name"/>
+          <Option value="OUTPUT" type="QString" name="output_name"/>
+        </Option>
+      </Option>
+      <Option value="true" type="bool" name="outputs_collapsed"/>
+      <Option value="true" type="bool" name="parameters_collapsed"/>
+      <Option type="Map" name="params">
+        <Option type="List" name="DATA_TYPE">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="0" type="int" name="static_value"/>
+          </Option>
+        </Option>
+        <Option type="List" name="INPUT_RASTER">
+          <Option type="Map">
+            <Option value="gdal:rastercalculator_1" type="QString" name="child_id"/>
+            <Option value="OUTPUT" type="QString" name="output_name"/>
+            <Option value="1" type="int" name="source"/>
+          </Option>
+        </Option>
+        <Option type="List" name="NODATA_FOR_MISSING">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="true" type="bool" name="static_value"/>
+          </Option>
+        </Option>
+        <Option type="List" name="NO_DATA">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="0" type="double" name="static_value"/>
+          </Option>
+        </Option>
+        <Option type="List" name="RANGE_BOUNDARIES">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="1" type="int" name="static_value"/>
+          </Option>
+        </Option>
+        <Option type="List" name="RASTER_BAND">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option value="1" type="int" name="static_value"/>
+          </Option>
+        </Option>
+        <Option type="List" name="TABLE">
+          <Option type="Map">
+            <Option value="2" type="int" name="source"/>
+            <Option type="List" name="static_value">
+              <Option value="0" type="QString"/>
+              <Option value="20" type="QString"/>
+              <Option value="1" type="QString"/>
+              <Option value="20" type="QString"/>
+              <Option value="40" type="QString"/>
+              <Option value="2" type="QString"/>
+              <Option value="40" type="QString"/>
+              <Option value="60" type="QString"/>
+              <Option value="3" type="QString"/>
+              <Option value="60" type="QString"/>
+              <Option value="80" type="QString"/>
+              <Option value="4" type="QString"/>
+              <Option value="80" type="QString"/>
+              <Option value="100.01" type="QString"/>
+              <Option value="5" type="QString"/>
+            </Option>
+          </Option>
+        </Option>
+      </Option>
+    </Option>
+  </Option>
+  <Option type="Map" name="help">
+    <Option value="Cartographic model: weighted overlay of land surface temperature, built-up index (NDBI) and vegetation index (NDVI) into a 0-100 heat risk score, then 5 equal-interval classes. Run it once per year (2015, 2020, 2025)." type="QString" name="general"/>
+    <Option value="Land surface temperature in degrees C (raster)" type="QString" name="LST"/>
+    <Option value="NDVI raster" type="QString" name="NDVI"/>
+    <Option value="NDBI raster" type="QString" name="NDBI"/>
+    <Option value="City mean of the LST raster in degrees C for that date (Raster layer statistics). 2015: 47.42, 2020: 46.33, 2025: 43.10" type="QString" name="LST_MEAN"/>
+    <Option value="City standard deviation of the LST raster in degrees C for that date. 2015: 3.08, 2020: 3.18, 2025: 3.00" type="QString" name="LST_STD"/>
+  </Option>
+  <Option name="modelVariables"/>
+  <Option value="Jakarta Heat Watch" type="QString" name="model_group"/>
+  <Option value="Heat risk model" type="QString" name="model_name"/>
+  <Option type="Map" name="parameterDefinitions">
+    <Option type="Map" name="LST">
+      <Option type="invalid" name="default"/>
+      <Option value="LST (degrees C)" type="QString" name="description"/>
+      <Option value="0" type="int" name="flags"/>
+      <Option name="metadata"/>
+      <Option value="LST" type="QString" name="name"/>
+      <Option value="raster" type="QString" name="parameter_type"/>
+    </Option>
+    <Option type="Map" name="NDVI">
+      <Option type="invalid" name="default"/>
+      <Option value="NDVI" type="QString" name="description"/>
+      <Option value="0" type="int" name="flags"/>
+      <Option name="metadata"/>
+      <Option value="NDVI" type="QString" name="name"/>
+      <Option value="raster" type="QString" name="parameter_type"/>
+    </Option>
+    <Option type="Map" name="NDBI">
+      <Option type="invalid" name="default"/>
+      <Option value="NDBI" type="QString" name="description"/>
+      <Option value="0" type="int" name="flags"/>
+      <Option name="metadata"/>
+      <Option value="NDBI" type="QString" name="name"/>
+      <Option value="raster" type="QString" name="parameter_type"/>
+    </Option>
+    <Option type="Map" name="LST_MEAN">
+      <Option value="1" type="int" name="data_type"/>
+      <Option value="45" type="double" name="default"/>
+      <Option value="LST mean of the year (from Raster layer statistics)" type="QString" name="description"/>
+      <Option value="0" type="int" name="flags"/>
+      <Option value="100" type="double" name="max"/>
+      <Option name="metadata"/>
+      <Option value="-50" type="double" name="min"/>
+      <Option value="LST_MEAN" type="QString" name="name"/>
+      <Option value="number" type="QString" name="parameter_type"/>
+    </Option>
+    <Option type="Map" name="LST_STD">
+      <Option value="1" type="int" name="data_type"/>
+      <Option value="3" type="double" name="default"/>
+      <Option value="LST standard deviation of the year (from Raster layer statistics)" type="QString" name="description"/>
+      <Option value="0" type="int" name="flags"/>
+      <Option value="50" type="double" name="max"/>
+      <Option name="metadata"/>
+      <Option value="0" type="double" name="min"/>
+      <Option value="LST_STD" type="QString" name="name"/>
+      <Option value="number" type="QString" name="parameter_type"/>
+    </Option>
+    <Option type="Map" name="W_LST">
+      <Option value="1" type="int" name="data_type"/>
+      <Option value="0.5" type="double" name="default"/>
+      <Option value="Weight: temperature" type="QString" name="description"/>
+      <Option value="0" type="int" name="flags"/>
+      <Option value="1" type="double" name="max"/>
+      <Option name="metadata"/>
+      <Option value="0" type="double" name="min"/>
+      <Option value="W_LST" type="QString" name="name"/>
+      <Option value="number" type="QString" name="parameter_type"/>
+    </Option>
+    <Option type="Map" name="W_NDBI">
+      <Option value="1" type="int" name="data_type"/>
+      <Option value="0.25" type="double" name="default"/>
+      <Option value="Weight: built-up (NDBI)" type="QString" name="description"/>
+      <Option value="0" type="int" name="flags"/>
+      <Option value="1" type="double" name="max"/>
+      <Option name="metadata"/>
+      <Option value="0" type="double" name="min"/>
+      <Option value="W_NDBI" type="QString" name="name"/>
+      <Option value="number" type="QString" name="parameter_type"/>
+    </Option>
+    <Option type="Map" name="W_NDVI">
+      <Option value="1" type="int" name="data_type"/>
+      <Option value="0.25" type="double" name="default"/>
+      <Option value="Weight: lack of vegetation (inverse NDVI)" type="QString" name="description"/>
+      <Option value="0" type="int" name="flags"/>
+      <Option value="1" type="double" name="max"/>
+      <Option name="metadata"/>
+      <Option value="0" type="double" name="min"/>
+      <Option value="W_NDVI" type="QString" name="name"/>
+      <Option value="number" type="QString" name="parameter_type"/>
+    </Option>
+    <Option type="Map" name="gdal:rastercalculator_1:Heat_risk_score">
+      <Option value="true" type="bool" name="create_by_default"/>
+      <Option type="invalid" name="default"/>
+      <Option value="Heat risk score" type="QString" name="description"/>
+      <Option value="0" type="int" name="flags"/>
+      <Option name="metadata"/>
+      <Option value="gdal:rastercalculator_1:Heat_risk_score" type="QString" name="name"/>
+      <Option value="rasterDestination" type="QString" name="parameter_type"/>
+    </Option>
+    <Option type="Map" name="native:reclassifybytable_1:Heat_risk_class">
+      <Option value="true" type="bool" name="create_by_default"/>
+      <Option type="invalid" name="default"/>
+      <Option value="Heat risk class" type="QString" name="description"/>
+      <Option value="0" type="int" name="flags"/>
+      <Option name="metadata"/>
+      <Option value="native:reclassifybytable_1:Heat_risk_class" type="QString" name="name"/>
+      <Option value="rasterDestination" type="QString" name="parameter_type"/>
+    </Option>
+  </Option>
+  <Option type="Map" name="parameters">
+    <Option type="Map" name="LST">
+      <Option value="LST" type="QString" name="component_description"/>
+      <Option value="40" type="double" name="component_pos_x"/>
+      <Option value="60" type="double" name="component_pos_y"/>
+      <Option value="LST" type="QString" name="name"/>
+    </Option>
+    <Option type="Map" name="NDVI">
+      <Option value="NDVI" type="QString" name="component_description"/>
+      <Option value="40" type="double" name="component_pos_x"/>
+      <Option value="180" type="double" name="component_pos_y"/>
+      <Option value="NDVI" type="QString" name="name"/>
+    </Option>
+    <Option type="Map" name="NDBI">
+      <Option value="NDBI" type="QString" name="component_description"/>
+      <Option value="40" type="double" name="component_pos_x"/>
+      <Option value="300" type="double" name="component_pos_y"/>
+      <Option value="NDBI" type="QString" name="name"/>
+    </Option>
+    <Option type="Map" name="LST_MEAN">
+      <Option value="LST mean of the year (from Raster layer statistics)" type="QString" name="component_description"/>
+      <Option value="40" type="double" name="component_pos_x"/>
+      <Option value="400" type="double" name="component_pos_y"/>
+      <Option value="LST_MEAN" type="QString" name="name"/>
+    </Option>
+    <Option type="Map" name="LST_STD">
+      <Option value="LST standard deviation of the year (from Raster layer statistics)" type="QString" name="component_description"/>
+      <Option value="40" type="double" name="component_pos_x"/>
+      <Option value="480" type="double" name="component_pos_y"/>
+      <Option value="LST_STD" type="QString" name="name"/>
+    </Option>
+    <Option type="Map" name="W_LST">
+      <Option value="Weight: temperature" type="QString" name="component_description"/>
+      <Option value="300" type="double" name="component_pos_x"/>
+      <Option value="400" type="double" name="component_pos_y"/>
+      <Option value="W_LST" type="QString" name="name"/>
+    </Option>
+    <Option type="Map" name="W_NDBI">
+      <Option value="Weight: built-up (NDBI)" type="QString" name="component_description"/>
+      <Option value="300" type="double" name="component_pos_x"/>
+      <Option value="480" type="double" name="component_pos_y"/>
+      <Option value="W_NDBI" type="QString" name="name"/>
+    </Option>
+    <Option type="Map" name="W_NDVI">
+      <Option value="Weight: lack of vegetation (inverse NDVI)" type="QString" name="component_description"/>
+      <Option value="300" type="double" name="component_pos_x"/>
+      <Option value="560" type="double" name="component_pos_y"/>
+      <Option value="W_NDVI" type="QString" name="name"/>
+    </Option>
+  </Option>
+</Option>

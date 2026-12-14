@@ -11,13 +11,15 @@ All data is kept out of git (see `.gitignore`). Re-download it using the informa
   - Planetary Computer: https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2
   - USGS EarthExplorer: https://earthexplorer.usgs.gov/
 
-| Year | Scene ID | Acquired | Cloud cover (scene / land) |
-|---|---|---|---|
-| 2015 | `LC08_L2SP_122064_20150831_20200908_02_T1` | 2015-08-31 | 2.9% / 0.7% |
-| 2020 | `LC08_L2SP_122064_20200828_20200906_02_T1` | 2020-08-28 | 3.8% / 8.1% |
-| 2025 | `LC08_L2SP_122064_20250826_20250903_02_T1` | 2025-08-26 | not checked |
+| Year | Scene ID | Acquired | Catalog cloud (scene) | Cloud/shadow over Jakarta (from QA_PIXEL, worst city) |
+|---|---|---|---|---|
+| 2015 | `LC08_L2SP_122064_20150831_20200908_02_T1` | 2015-08-31 | 2.9% | 2.6% |
+| 2020 | `LC08_L2SP_122064_20200913_20200919_02_T1` | 2020-09-13 | 27.5% | 7.0% |
+| 2025 | `LC08_L2SP_122064_20250826_20250903_02_T1` | 2025-08-26 | not in catalog check | 5.2% |
 
-Cloud figures for 2015 and 2020 come from the USGS catalog metadata. All three scenes are from late August (dry season) so the years are comparable.
+All three scenes are from the dry season (late Aug to mid Sep), so the years are comparable.
+
+**Why 13 Sep 2020 and not 28 Aug 2020:** the 28 Aug scene reports only 3.8% scene cloud, but the clouds sit over Jakarta: 37-79% of the land in each city was cloud or shadow (only 53 of 264 kelurahan were usable). The 13 Sep scene has a worse scene-wide figure but is almost clear over Jakarta. Always check cloud over the study area, not the catalog number. The 28 Aug 2020 files, if still in `data/`, are not used.
 
 ### Files per scene
 

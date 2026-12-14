@@ -1,4 +1,4 @@
-# Large raster / archive data (re-download using the links in data/README.md)
+# Raw data (re-download using the links in data/README.md)
 data/*.TIF
 data/*.tif
 data/*.zip
@@ -9,9 +9,11 @@ data/*.zip
 *.aux.xml
 *.ovr
 *.tif.msk
+*.pgw
 
-# Generated outputs (can be rebuilt from data/)
-outputs/
+# Intermediate files from the processing chain
+outputs/work/
+outputs/kelurahan_utm48n.gpkg
 exports/
 
 # OS / editor
