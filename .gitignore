@@ -1,0 +1,20 @@
+# Large raster / archive data (re-download using the links in data/README.md)
+data/*.TIF
+data/*.tif
+data/*.zip
+
+# QGIS and GDAL by-products
+*.qgz~
+*.qgs~
+*.aux.xml
+*.ovr
+*.tif.msk
+
+# Generated outputs (can be rebuilt from data/)
+outputs/
+exports/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
