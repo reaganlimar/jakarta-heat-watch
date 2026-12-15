@@ -2,7 +2,7 @@ const score = year => ({
   key: `score_${year}_mean`,
   title: `Heat score ${year}`,
   breaks: [45, 55, 65, 75],
-  colors: ['#fbd0b5', '#f7a97c', '#f07a3c', '#c4531a', '#86330b'],
+  colors: ['#5c2410', '#8f3a14', '#c4531a', '#f07a3c', '#fbc29e'],
   labels: ['Below 45', '45 to 55', '55 to 65', '65 to 75', '75 and above'],
   format: v => v.toFixed(1)
 });
@@ -14,7 +14,7 @@ const views = {
     key: 'd_score_2015_2025',
     title: 'Score change',
     breaks: [-6, -2, 2, 6],
-    colors: ['#2370cd', '#84b9f3', '#dedede', '#f2a09f', '#dc3c3d'],
+    colors: ['#6aabf1', '#1f5ca8', '#383838', '#a83232', '#f07f7f'],
     labels: ['Down more than 6', 'Down 2 to 6', 'Little change', 'Up 2 to 6', 'Up 6 or more'],
     format: v => (v > 0 ? '+' : '') + v.toFixed(1)
   }
@@ -24,25 +24,26 @@ const $ = id => document.getElementById(id);
 const buttons = document.querySelectorAll('nav button');
 const city = p => p.adm2_name.replace('Kota ', '');
 const map = L.map('map', { zoomSnap: 0.25 });
+const fit = bounds => map.fitBounds(bounds, { maxZoom: 14, animate: false, paddingBottomRight: [innerWidth > 760 ? 336 : 0, 0] });
 let view = views[2025];
 
 const style = ({ properties: p }) => ({
   fillColor: view.colors[view.breaks.filter(b => p[view.key] >= b).length],
   fillOpacity: 1,
-  color: '#fff',
+  color: '#191919',
   weight: 1
 });
 const tooltip = ({ feature: { properties: p } }) =>
   `<b>${p.adm4_name}</b><br>${city(p)}<br>${view.title}: <b>${view.format(p[view.key])}</b>${p.reliable ? '' : '<br>Low reliability'}`;
 
 fetch('outputs/geojson/kelurahan_heat.geojson').then(r => r.json()).then(data => {
-  const layer = L.geoJSON(data, {
-    style,
-    onEachFeature: (_, l) => l.bindTooltip(tooltip, { sticky: true })
-  }).addTo(map);
-  layer.on('mouseover', e => e.layer.setStyle({ color: '#191919', weight: 2 }).bringToFront());
+  const layer = L.geoJSON(data, { style }).bindTooltip(tooltip, { sticky: true }).addTo(map);
+  layer.on('mouseover', e => {
+    layer.setStyle(style);
+    e.layer.setStyle({ fillOpacity: 0.7 });
+  });
   layer.on('mouseout', e => layer.resetStyle(e.layer));
-  map.fitBounds(layer.getBounds());
+  fit(layer.getBounds());
 
   const renderList = () => {
     const query = $('search').value.toLowerCase();
@@ -54,8 +55,8 @@ fetch('outputs/geojson/kelurahan_heat.geojson').then(r => r.json()).then(data =>
       const row = document.createElement('tr');
       row.innerHTML = `<td>${p.adm4_name}<small>${city(p)}${p.reliable ? '' : ', low reliability'}</small></td><td>${view.format(p[view.key])}</td>`;
       row.onclick = () => {
-        map.fitBounds(l.getBounds(), { maxZoom: 14, animate: false });
-        l.openTooltip(l.getCenter());
+        fit(l.getBounds());
+        l.fire('mouseover', { latlng: l.getCenter() }, true);
       };
       return row;
     }));
@@ -64,7 +65,7 @@ fetch('outputs/geojson/kelurahan_heat.geojson').then(r => r.json()).then(data =>
   const show = name => {
     view = views[name];
     buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === name));
-    layer.invoke('closeTooltip').setStyle(style);
+    layer.setStyle(style).closeTooltip();
     $('measure').textContent = view.title;
     $('legend').innerHTML = view.labels.map((t, i) => `<div><i style="background:${view.colors[i]}"></i>${t}</div>`).join('');
     renderList();
