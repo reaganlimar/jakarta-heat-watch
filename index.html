@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jakarta Heat Watch</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Jakarta Heat Watch</h1>
+    <p>Heat risk by kelurahan, from Landsat 8</p>
+  </div>
+  <nav>
+    <button data-view="2015">2015</button>
+    <button data-view="2020">2020</button>
+    <button data-view="2025">2025</button>
+    <button data-view="change">Change 2015–2025</button>
+  </nav>
+</header>
+<main>
+  <section>
+    <div id="map"></div>
+    <div id="legend"></div>
+  </section>
+  <aside>
+    <input id="search" type="search" placeholder="Search kelurahan" aria-label="Search kelurahan">
+    <div id="list">
+      <table>
+        <thead><tr><th>Kelurahan</th><th id="measure"></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </aside>
+</main>
+<footer>Score 0–100 combines surface temperature (50%), built-up area (25%) and lack of vegetation (25%). One date per year, so scores are relative within each date.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
