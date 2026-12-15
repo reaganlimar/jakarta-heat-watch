@@ -26,23 +26,37 @@ const city = p => p.adm2_name.replace('Kota ', '');
 const map = L.map('map', { zoomSnap: 0.25 });
 const fit = bounds => map.fitBounds(bounds, { maxZoom: 14, animate: false, paddingBottomRight: [innerWidth > 760 ? 336 : 0, 0] });
 let view = views[2025];
+let selected;
 
-const style = ({ properties: p }) => ({
-  fillColor: view.colors[view.breaks.filter(b => p[view.key] >= b).length],
+const style = feature => ({
+  fillColor: view.colors[view.breaks.filter(b => feature.properties[view.key] >= b).length],
   fillOpacity: 1,
-  color: '#191919',
-  weight: 1
+  color: feature === selected ? '#fff' : '#191919',
+  weight: feature === selected ? 3 : 1
 });
-const tooltip = ({ feature: { properties: p } }) =>
+const card = ({ feature: { properties: p } }) =>
   `<b>${p.adm4_name}</b><br>${city(p)}<br>${view.title}: <b>${view.format(p[view.key])}</b>${p.reliable ? '' : '<br>Low reliability'}`;
 
 fetch('outputs/geojson/kelurahan_heat.geojson').then(r => r.json()).then(data => {
-  const layer = L.geoJSON(data, { style }).bindTooltip(tooltip, { sticky: true }).addTo(map);
+  const layer = L.geoJSON(data, { style })
+    .bindTooltip(card, { sticky: true })
+    .bindPopup(card, { closeButton: false })
+    .addTo(map);
   layer.on('mouseover', e => {
     layer.setStyle(style);
-    e.layer.setStyle({ fillOpacity: 0.7 });
+    if (selected) layer.closeTooltip();
+    else e.layer.setStyle({ fillOpacity: 0.7 });
   });
   layer.on('mouseout', e => layer.resetStyle(e.layer));
+  layer.on('popupopen', e => {
+    selected = e.layer.feature;
+    layer.setStyle(style).closeTooltip();
+    e.layer.bringToFront();
+  });
+  layer.on('popupclose', () => {
+    selected = null;
+    layer.setStyle(style);
+  });
   fit(layer.getBounds());
 
   const renderList = () => {
@@ -56,7 +70,8 @@ fetch('outputs/geojson/kelurahan_heat.geojson').then(r => r.json()).then(data =>
       row.innerHTML = `<td>${p.adm4_name}<small>${city(p)}${p.reliable ? '' : ', low reliability'}</small></td><td>${view.format(p[view.key])}</td>`;
       row.onclick = () => {
         fit(l.getBounds());
-        l.fire('mouseover', { latlng: l.getCenter() }, true);
+        map.closePopup();
+        l.fire('click', { latlng: l.getCenter() }, true);
       };
       return row;
     }));
@@ -65,7 +80,7 @@ fetch('outputs/geojson/kelurahan_heat.geojson').then(r => r.json()).then(data =>
   const show = name => {
     view = views[name];
     buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === name));
-    layer.setStyle(style).closeTooltip();
+    layer.setStyle(style).getPopup().update();
     $('measure').textContent = view.title;
     $('legend').innerHTML = view.labels.map((t, i) => `<div><i style="background:${view.colors[i]}"></i>${t}</div>`).join('');
     renderList();
